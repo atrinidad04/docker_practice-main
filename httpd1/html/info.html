@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Información del Sistema - HTTPD 1</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .header {
+            background: #667eea;
+            color: white;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 2rem;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+        .info-card {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Información del Sistema - Servidor HTTPD 1</h1>
+        </div>
+        
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>🖥️ Servidor</h3>
+                <p><strong>Nombre:</strong> HTTPD Server 1</p>
+                <p><strong>Puerto:</strong> 8081</p>
+                <p><strong>Tipo:</strong> Apache HTTP Server</p>
+            </div>
+            
+            <div class="info-card">
+                <h3>🌐 Red</h3>
+                <p><strong>Load Balancer:</strong> Nginx</p>
+                <p><strong>Puerto LB:</strong> 8080</p>
+                <p><strong>Red:</strong> web-network</p>
+            </div>
+            
+            <div class="info-card">
+                <h3>🔧 Configuración</h3>
+                <p><strong>Docker:</strong> Sí</p>
+                <p><strong>SSL:</strong> Disponible via NPM</p>
+                <p><strong>Monitoreo:</strong> Activo</p>
+            </div>
+            
+            <div class="info-card">
+                <h3>📈 Estado</h3>
+                <p><strong>Status:</strong> <span style="color: green;">Online</span></p>
+                <p><strong>Uptime:</strong> <span id="uptime">Calculando...</span></p>
+                <p><strong>Conexiones:</strong> Activas</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const startTime = Date.now();
+        function updateUptime() {
+            const uptime = Math.floor((Date.now() - startTime) / 1000);
+            const hours = Math.floor(uptime / 3600);
+            const minutes = Math.floor((uptime % 3600) / 60);
+            const seconds = uptime % 60;
+            document.getElementById('uptime').textContent = `${hours}h ${minutes}m ${seconds}s`;
+        }
+        setInterval(updateUptime, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# Script para generar certificados SSL autofirmados
+version: '3.8'
+
+services:
+  ssl-generator:
+    image: alpine/openssl
+    container_name: ssl_generator
+    volumes:
+      - ./ssl-certs:/certs
+    command: >
+      sh -c "
+        mkdir -p /certs &&
+        openssl req -x509 -nodes -days 365 -newkey rsa:2048 
+        -keyout /certs/server.key 
+        -out /certs/server.crt 
+        -subj '/C=ES/ST=Madrid/L=Madrid/O=Practice/OU=IT/CN=localhost' &&
+        openssl req -x509 -nodes -days 365 -newkey rsa:2048 
+        -keyout /certs/wordpress.key 
+        -out /certs/wordpress.crt 
+        -subj '/C=ES/ST=Madrid/L=Madrid/O=Practice/OU=IT/CN=wordpress.local' &&
+        echo 'Certificados SSL generados en ./ssl-certs/' &&
+        ls -la /certs/
+      "

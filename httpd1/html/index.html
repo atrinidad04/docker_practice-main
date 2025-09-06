@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servidor HTTPD 1 - Practice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+        }
+        
+        .server-badge {
+            background: #667eea;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .feature {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .feature h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .feature p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .status {
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .timestamp {
+            color: #999;
+            font-size: 0.8rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="server-badge">SERVIDOR 1</div>
+        <h1>🚀 HTTPD Server 1</h1>
+        <p class="subtitle">Servidor Apache HTTP funcionando correctamente</p>
+        
+        <div class="features">
+            <div class="feature">
+                <h3>⚡ Alto Rendimiento</h3>
+                <p>Optimizado para manejar múltiples conexiones simultáneas</p>
+            </div>
+            <div class="feature">
+                <h3>🔒 Seguro</h3>
+                <p>Configuración de seguridad robusta implementada</p>
+            </div>
+            <div class="feature">
+                <h3>📊 Monitoreo</h3>
+                <p>Sistema de logs y métricas en tiempo real</p>
+            </div>
+        </div>
+        
+        <div class="status">
+            <strong>✅ Estado: ACTIVO</strong><br>
+            Puerto: 8081 | Load Balancer: Nginx | SSL: Disponible
+        </div>
+        
+        <div class="timestamp">
+            Última actualización: <span id="timestamp"></span>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('timestamp').textContent = new Date().toLocaleString('es-ES');
+        
+        // Actualizar timestamp cada 30 segundos
+        setInterval(() => {
+            document.getElementById('timestamp').textContent = new Date().toLocaleString('es-ES');
+        }, 30000);
+    </script>
+</body>
+</html>

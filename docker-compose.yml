@@ -1,0 +1,167 @@
+version: '3.8'
+
+services:
+  # Servicio HTTPD 1
+  httpd1:
+    image: httpd:2.4
+    container_name: httpd1_practice
+    ports:
+      - "8081:80"
+    volumes:
+      - ./httpd1/html:/usr/local/apache2/htdocs/
+    networks:
+      - web-network
+
+  # Servicio HTTPD 2
+  httpd2:
+    image: httpd:2.4
+    container_name: httpd2_practice
+    ports:
+      - "8082:80"
+    volumes:
+      - ./httpd2/html:/usr/local/apache2/htdocs/
+    networks:
+      - web-network
+
+  # Nginx Load Balancer para HTTPD
+  nginx-lb:
+    image: nginx:alpine
+    container_name: nginx_loadbalancer
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - httpd1
+      - httpd2
+    networks:
+      - web-network
+
+  # Nginx Proxy Manager
+  nginx-proxy-manager:
+    image: 'jc21/nginx-proxy-manager:latest'
+    container_name: nginx_proxy_manager
+    restart: unless-stopped
+    ports:
+      - '80:80'
+      - '81:81'
+      - '443:443'
+    volumes:
+      - ./nginx-proxy-manager/data:/data
+      - ./nginx-proxy-manager/letsencrypt:/etc/letsencrypt
+    environment:
+      DB_MYSQL_HOST: "npm-db"
+      DB_MYSQL_PORT: 3306
+      DB_MYSQL_USER: "npm"
+      DB_MYSQL_PASSWORD: "npm"
+      DB_MYSQL_NAME: "npm"
+    depends_on:
+      - npm-db
+    networks:
+      - web-network
+
+  # Base de datos para Nginx Proxy Manager
+  npm-db:
+    image: 'jc21/mariadb-aria:latest'
+    container_name: npm_database
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: 'npm'
+      MYSQL_DATABASE: 'npm'
+      MYSQL_USER: 'npm'
+      MYSQL_PASSWORD: 'npm'
+    volumes:
+      - ./npm-db:/var/lib/mysql
+    networks:
+      - web-network
+
+  # WordPress 1
+  wordpress1:
+    image: wordpress:latest
+    container_name: wordpress1_practice
+    restart: unless-stopped
+    ports:
+      - "3001:80"
+    environment:
+      WORDPRESS_DB_HOST: wp1-db:3306
+      WORDPRESS_DB_USER: wordpress1
+      WORDPRESS_DB_PASSWORD: wordpress1
+      WORDPRESS_DB_NAME: wordpress1
+    volumes:
+      - ./wordpress1:/var/www/html
+    depends_on:
+      - wp1-db
+    networks:
+      - web-network
+
+  # Base de datos WordPress 1
+  wp1-db:
+    image: mysql:8.0
+    container_name: wp1_database
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: wordpress1
+      MYSQL_USER: wordpress1
+      MYSQL_PASSWORD: wordpress1
+      MYSQL_ROOT_PASSWORD: rootpassword1
+    volumes:
+      - ./wp1-db:/var/lib/mysql
+    networks:
+      - web-network
+
+  # WordPress 2
+  wordpress2:
+    image: wordpress:latest
+    container_name: wordpress2_practice
+    restart: unless-stopped
+    ports:
+      - "3002:80"
+    environment:
+      WORDPRESS_DB_HOST: wp2-db:3306
+      WORDPRESS_DB_USER: wordpress2
+      WORDPRESS_DB_PASSWORD: wordpress2
+      WORDPRESS_DB_NAME: wordpress2
+    volumes:
+      - ./wordpress2:/var/www/html
+    depends_on:
+      - wp2-db
+    networks:
+      - web-network
+
+  # Base de datos WordPress 2
+  wp2-db:
+    image: mysql:8.0
+    container_name: wp2_database
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: wordpress2
+      MYSQL_USER: wordpress2
+      MYSQL_PASSWORD: wordpress2
+      MYSQL_ROOT_PASSWORD: rootpassword2
+    volumes:
+      - ./wp2-db:/var/lib/mysql
+    networks:
+      - web-network
+
+  # Nginx Load Balancer para WordPress (puerto 3000)
+  wordpress-lb:
+    image: nginx:alpine
+    container_name: wordpress_loadbalancer
+    ports:
+      - "3000:80"
+    volumes:
+      - ./nginx/wordpress-nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - wordpress1
+      - wordpress2
+    networks:
+      - web-network
+
+networks:
+  web-network:
+    driver: bridge
+
+volumes:
+  npm-db:
+  wp1-db:
+  wp2-db:

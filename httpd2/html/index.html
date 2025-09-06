@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servidor HTTPD 2 - Practice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+        }
+        
+        .server-badge {
+            background: #f5576c;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .feature {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #f5576c;
+        }
+        
+        .feature h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .feature p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .status {
+            background: #d1ecf1;
+            color: #0c5460;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+            border: 1px solid #bee5eb;
+        }
+        
+        .timestamp {
+            color: #999;
+            font-size: 0.8rem;
+            margin-top: 1rem;
+        }
+        
+        .load-info {
+            background: #fff3cd;
+            color: #856404;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            border: 1px solid #ffeaa7;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="server-badge">SERVIDOR 2</div>
+        <h1>🌟 HTTPD Server 2</h1>
+        <p class="subtitle">Servidor Apache HTTP - Instancia de respaldo</p>
+        
+        <div class="features">
+            <div class="feature">
+                <h3>🔄 Redundancia</h3>
+                <p>Servidor de respaldo para alta disponibilidad</p>
+            </div>
+            <div class="feature">
+                <h3>⚖️ Balanceado</h3>
+                <p>Distribución automática de carga con Nginx</p>
+            </div>
+            <div class="feature">
+                <h3>🛡️ Confiable</h3>
+                <p>Failover automático en caso de fallos</p>
+            </div>
+        </div>
+        
+        <div class="status">
+            <strong>✅ Estado: ACTIVO</strong><br>
+            Puerto: 8082 | Load Balancer: Nginx | SSL: Disponible
+        </div>
+        
+        <div class="load-info">
+            <strong>⚡ Balanceador de Carga Activo</strong><br>
+            Tráfico distribuido entre Servidor 1 y Servidor 2
+        </div>
+        
+        <div class="timestamp">
+            Última actualización: <span id="timestamp"></span>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('timestamp').textContent = new Date().toLocaleString('es-ES');
+        
+        // Actualizar timestamp cada 30 segundos
+        setInterval(() => {
+            document.getElementById('timestamp').textContent = new Date().toLocaleString('es-ES');
+        }, 30000);
+    </script>
+</body>
+</html>
